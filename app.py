@@ -1,7 +1,7 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from funciones import cargar_datos, filtrar_datos, tabla_resumen, controles_dispersion, ETIQUETAS
+from funciones import cargar_datos, filtrar_datos, tabla_resumen, controles_dispersion, descripcion_seleccion, ETIQUETAS
 
 st.set_page_config(page_title="AndesRetail · Tablero", layout="wide")
 datos, meta = cargar_datos()
@@ -36,7 +36,7 @@ if filtrados.empty:
 else:
     with resumen:
         st.subheader("Comparación de segmentos")
-        st.caption("Las cifras corresponden a los filtros actuales. La descripción y la oferta resumen el perfil general de cada segmento.")
+        st.caption("Las cifras y descripciones corresponden a los filtros actuales. Se conservan los nombres de los segmentos y sus propuestas comerciales.")
         comparacion = tabla_resumen(filtrados, meta).set_index("Segmento")
         st.table(
             comparacion.style.format({
@@ -52,10 +52,10 @@ else:
         )
         for cluster in sorted(filtrados.Cluster.unique()):
             perfil = meta["perfiles"][str(cluster)]
-            with st.expander("Perfil general: " + perfil["nombre"]):
-                st.write(perfil["descripcion"])
+            with st.expander("Perfil de la selección: " + perfil["nombre"]):
+                st.write(descripcion_seleccion(filtrados.loc[filtrados.Cluster.eq(cluster)]))
                 st.write("**Propuesta comercial:** " + perfil["oferta"])
-                st.caption("Estos promedios describen toda la cartera del segmento, sin aplicar los filtros del tablero.")
+                st.caption("Este perfil se recalcula con los filtros actuales. La propuesta comercial corresponde al segmento asignado.")
         st.subheader("Composición de la selección")
         composicion = st.selectbox("Agrupar por", ["Pais", "Categoria_Favorita", "Canal_Principal"], format_func=ETIQUETAS.get)
         conteos = filtrados.groupby([composicion, "Segmento"], observed=True).size().reset_index(name="Clientes")

@@ -106,12 +106,37 @@ def controles_dispersion(datos, prefijo):
         z = columnas[2].selectbox("Eje Z", [c for c in NUMERICAS if c not in [x, y]], format_func=ETIQUETAS.get, key=prefijo + "_z")
     st.plotly_chart(dispersion(datos, x, y, z), use_container_width=True)
 
+def descripcion_seleccion(datos, detallada=True):
+    if datos.empty:
+        return "No hay clientes en la selección."
+    promedios = datos[NUMERICAS].mean()
+    if not detallada:
+        return (f"Frecuencia media: {promedios.Frecuencia_Compras:.1f} compras. "
+                f"Antigüedad media: {promedios.Antiguedad_Meses:.1f} meses.")
+    cantidad = len(datos)
+    texto = (
+        f"La selección contiene {cantidad:,} {'cliente' if cantidad == 1 else 'clientes'} de este segmento. "
+        f"Promedios: {promedios.Antiguedad_Meses:.1f} meses de antigüedad, "
+        f"{promedios.Frecuencia_Compras:.1f} compras, USD {promedios.Gasto_Total_USD:,.2f} de gasto, "
+        f"{promedios.Recencia_Dias:.2f} días de recencia y satisfacción {promedios.Puntaje_Satisfaccion:.2f}/5."
+    )
+    for columna, etiqueta in [("Pais", "País"), ("Canal_Principal", "Canal"), ("Categoria_Favorita", "Categoría")]:
+        conteos = datos[columna].value_counts()
+        maximo = conteos.max()
+        principales = conteos[conteos.eq(maximo)].index.tolist()
+        porcentaje = 100 * maximo / cantidad
+        if len(principales) == 1:
+            texto += f" {etiqueta} más frecuente: {principales[0]} ({porcentaje:.1f} %)."
+        else:
+            texto += f" Mayor presencia en {etiqueta.lower()}: {', '.join(principales)} ({porcentaje:.1f} % cada opción)."
+    return texto
+
 def tabla_resumen(datos, meta):
     resumen = datos.groupby(["Cluster", "Segmento"], observed=True).agg(
         Clientes=("CustomerID", "count"), Gasto_promedio_USD=("Gasto_Total_USD", "mean"),
         Recencia_media_dias=("Recencia_Dias", "mean"), Satisfaccion=("Puntaje_Satisfaccion", "mean")
     ).reset_index()
-    resumen["Descripción"] = resumen.Cluster.map(lambda c: meta["perfiles"][str(c)]["resumen"])
+    resumen["Descripción"] = resumen.Cluster.map(lambda c: descripcion_seleccion(datos.loc[datos.Cluster.eq(c)], detallada=False))
     resumen["Oferta"] = resumen.Cluster.map(lambda c: meta["perfiles"][str(c)]["oferta_corta"])
     return resumen.drop(columns="Cluster").rename(columns={
         "Gasto_promedio_USD": "Gasto promedio (USD)",
