@@ -36,13 +36,26 @@ if filtrados.empty:
 else:
     with resumen:
         st.subheader("Comparación de segmentos")
-        st.dataframe(tabla_resumen(filtrados, meta), hide_index=True, use_container_width=True)
+        st.caption("Las cifras corresponden a los filtros actuales. La descripción y la oferta resumen el perfil general de cada segmento.")
+        comparacion = tabla_resumen(filtrados, meta).set_index("Segmento")
+        st.table(
+            comparacion.style.format({
+                "Clientes": "{:,.0f}",
+                "Gasto promedio (USD)": "{:,.2f}",
+                "Recencia media (días)": "{:.2f}",
+                "Satisfacción": "{:.2f}"
+            }).set_properties(**{
+                "white-space": "normal",
+                "overflow-wrap": "anywhere",
+                "vertical-align": "top"
+            })
+        )
         for cluster in sorted(filtrados.Cluster.unique()):
             perfil = meta["perfiles"][str(cluster)]
-            with st.expander(perfil["nombre"]):
+            with st.expander("Perfil general: " + perfil["nombre"]):
                 st.write(perfil["descripcion"])
                 st.write("**Propuesta comercial:** " + perfil["oferta"])
-                st.caption("El perfil describe el segmento completo; las métricas superiores corresponden a la selección actual.")
+                st.caption("Estos promedios describen toda la cartera del segmento, sin aplicar los filtros del tablero.")
         st.subheader("Composición de la selección")
         composicion = st.selectbox("Agrupar por", ["Pais", "Categoria_Favorita", "Canal_Principal"], format_func=ETIQUETAS.get)
         conteos = filtrados.groupby([composicion, "Segmento"], observed=True).size().reset_index(name="Clientes")
