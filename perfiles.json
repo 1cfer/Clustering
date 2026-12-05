@@ -1,0 +1,215 @@
+{
+  "k": 2,
+  "silhouette": 0.2901030280538689,
+  "versiones": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.5.2",
+    "streamlit": "1.42.0",
+    "plotly": "6.0.0"
+  },
+  "numericas": [
+    "Antiguedad_Meses",
+    "Recencia_Dias",
+    "Frecuencia_Compras",
+    "Gasto_Total_USD",
+    "Articulos_Por_Orden",
+    "Descuento_Promedio_Pct",
+    "Puntaje_Satisfaccion"
+  ],
+  "categoricas": [
+    "Pais",
+    "Categoria_Favorita",
+    "Canal_Principal"
+  ],
+  "opciones": {
+    "Pais": [
+      "Argentina",
+      "Chile",
+      "Colombia",
+      "México",
+      "Perú"
+    ],
+    "Categoria_Favorita": [
+      "Deportes",
+      "Hogar y Decoración",
+      "Moda y Accesorios",
+      "Salud y Belleza",
+      "Tecnología"
+    ],
+    "Canal_Principal": [
+      "App Móvil",
+      "Social Commerce",
+      "Web Desktop"
+    ]
+  },
+  "perfiles": {
+    "0": {
+      "nombre": "Compradores de menor frecuencia",
+      "resumen": "Menor frecuencia y gasto relativo; mayor tiempo desde la última compra.",
+      "oferta_corta": "Incentivo de recompra y recomendaciones de su categoría favorita.",
+      "oferta": "Proponer una campaña de recompra con un cupón limitado y recomendaciones de la categoría favorita. Priorizar el contacto con quienes acumulan más días sin comprar y revisar su experiencia antes de insistir con promociones.",
+      "clientes": 945,
+      "descripcion": "Menor frecuencia y gasto relativo; mayor tiempo desde la última compra. Promedios: 11.6 meses de antigüedad, 5.7 compras, USD 419.49 de gasto, 82.8 días de recencia y satisfacción 3.76/5. País más frecuente: Colombia (34.1 %). Canal más frecuente: Web Desktop (38.3 %). Categoría más frecuente: Moda y Accesorios (29.8 %)."
+    },
+    "1": {
+      "nombre": "Clientes frecuentes de mayor valor",
+      "resumen": "Compras frecuentes, mayor gasto y alta satisfacción relativa.",
+      "oferta_corta": "Programa VIP, envío preferente y beneficios por fidelidad.",
+      "oferta": "Proponer un programa VIP con envío preferente, acceso anticipado y beneficios por fidelidad. Usar el canal habitual y ofrecer productos complementarios, sin depender de descuentos generales.",
+      "clientes": 255,
+      "descripcion": "Compras frecuentes, mayor gasto y alta satisfacción relativa. Promedios: 28.0 meses de antigüedad, 16.9 compras, USD 2,494.15 de gasto, 16.0 días de recencia y satisfacción 4.64/5. País más frecuente: Colombia (36.1 %). Canal más frecuente: App Móvil (58.8 %). Categoría más frecuente: Tecnología (36.1 %)."
+    }
+  },
+  "evaluacion_k": [
+    {
+      "k": 2,
+      "Inercia": 8215.576563635577,
+      "Silhouette": 0.2901030280538689,
+      "Grupo más pequeño": 255
+    },
+    {
+      "k": 3,
+      "Inercia": 6903.593187038845,
+      "Silhouette": 0.22194910853761263,
+      "Grupo más pequeño": 240
+    },
+    {
+      "k": 4,
+      "Inercia": 6361.020433612723,
+      "Silhouette": 0.16208291827068333,
+      "Grupo más pequeño": 213
+    },
+    {
+      "k": 5,
+      "Inercia": 5949.064243633111,
+      "Silhouette": 0.17675683514532228,
+      "Grupo más pequeño": 1
+    },
+    {
+      "k": 6,
+      "Inercia": 5520.242482191572,
+      "Silhouette": 0.15840498586949822,
+      "Grupo más pequeño": 1
+    },
+    {
+      "k": 7,
+      "Inercia": 5316.804173198113,
+      "Silhouette": 0.13930518006254203,
+      "Grupo más pequeño": 1
+    },
+    {
+      "k": 8,
+      "Inercia": 5135.771620850561,
+      "Silhouette": 0.12275012622936989,
+      "Grupo más pequeño": 1
+    },
+    {
+      "k": 9,
+      "Inercia": 4985.041661384745,
+      "Silhouette": 0.11234691153828227,
+      "Grupo más pequeño": 1
+    },
+    {
+      "k": 10,
+      "Inercia": 4855.671842346014,
+      "Silhouette": 0.10573738912284678,
+      "Grupo más pequeño": 1
+    }
+  ],
+  "centroides": [
+    {
+      "Cluster": 0,
+      "Antiguedad_Meses": 11.575661375661364,
+      "Recencia_Dias": 82.80327076987008,
+      "Frecuencia_Compras": 5.677248677248681,
+      "Gasto_Total_USD": 419.49125345238497,
+      "Articulos_Por_Orden": 2.3663492063492066,
+      "Descuento_Promedio_Pct": 12.768042328042329,
+      "Puntaje_Satisfaccion": 3.7586047995841056
+    },
+    {
+      "Cluster": 1,
+      "Antiguedad_Meses": 28.039215686274513,
+      "Recencia_Dias": 16.03921568627451,
+      "Frecuencia_Compras": 16.93333333333335,
+      "Gasto_Total_USD": 2494.150666666667,
+      "Articulos_Por_Orden": 3.7898039215686268,
+      "Descuento_Promedio_Pct": 12.67686274509804,
+      "Puntaje_Satisfaccion": 4.64473871221515
+    }
+  ],
+  "calidad": {
+    "filas_originales": 1212,
+    "filas_identicas_retiradas": 11,
+    "clientes_finales": 1200,
+    "conflictos": [
+      {
+        "CustomerID": "CLI-11178",
+        "Campo": "Gasto_Total_USD",
+        "Valores originales": "[556.42, 34200.0]"
+      }
+    ],
+    "reglas": [
+      {
+        "Regla": "Etiquetas uniformadas: Pais",
+        "Registros": 0
+      },
+      {
+        "Regla": "Etiquetas uniformadas: Categoria_Favorita",
+        "Registros": 0
+      },
+      {
+        "Regla": "Etiquetas uniformadas: Canal_Principal",
+        "Registros": 0
+      },
+      {
+        "Regla": "Fuera de dominio: Antiguedad_Meses",
+        "Registros": 0
+      },
+      {
+        "Regla": "Fuera de dominio: Recencia_Dias",
+        "Registros": 1
+      },
+      {
+        "Regla": "Fuera de dominio: Frecuencia_Compras",
+        "Registros": 0
+      },
+      {
+        "Regla": "Fuera de dominio: Gasto_Total_USD",
+        "Registros": 1
+      },
+      {
+        "Regla": "Fuera de dominio: Articulos_Por_Orden",
+        "Registros": 0
+      },
+      {
+        "Regla": "Fuera de dominio: Descuento_Promedio_Pct",
+        "Registros": 0
+      },
+      {
+        "Regla": "Fuera de dominio: Puntaje_Satisfaccion",
+        "Registros": 0
+      },
+      {
+        "Regla": "Recencia incompatible con antigüedad",
+        "Registros": 1
+      }
+    ],
+    "faltantes_imputados": {
+      "Antiguedad_Meses": 0,
+      "Recencia_Dias": 2,
+      "Frecuencia_Compras": 0,
+      "Gasto_Total_USD": 2,
+      "Articulos_Por_Orden": 0,
+      "Descuento_Promedio_Pct": 0,
+      "Puntaje_Satisfaccion": 48,
+      "Pais": 0,
+      "Categoria_Favorita": 0,
+      "Canal_Principal": 18
+    }
+  }
+}
