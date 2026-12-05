@@ -9,18 +9,35 @@ from funciones import cargar_datos, cargar_pipeline, normalizar_datos, NUMERICAS
 st.set_page_config(page_title="AndesRetail · Segmentación", layout="wide")
 st.markdown("""
 <style>
-.block-container {max-width:1440px; padding-top:2rem; padding-bottom:3rem;}
-h1 {font-size:2.25rem !important; letter-spacing:-.045em; font-weight:650 !important;}
+.block-container {max-width:1500px; padding-top:1.7rem; padding-bottom:3rem;}
+h1 {letter-spacing:-.025em; font-weight:650 !important;}
 h2,h3 {letter-spacing:-.025em;}
-[data-testid="stMetric"] {padding:14px 18px; border:1px solid rgba(128,128,128,.22); border-radius:14px; background:rgba(128,128,128,.035);}
+[data-testid="stMetric"] {padding:18px 20px; border:1px solid rgba(128,128,128,.22); border-left:4px solid #27877c; border-radius:14px; background:rgba(128,128,128,.035);}
 [data-testid="stMetricLabel"] {font-size:.9rem;}
-[data-testid="stMetricValue"] {font-size:1.65rem; font-weight:550;}
+[data-testid="stMetricValue"] {font-size:1.8rem; font-weight:600;}
 [data-baseweb="tab-list"] {gap:24px;}
 [data-baseweb="tab"] {padding-top:14px; padding-bottom:14px;}
 [data-testid="stForm"] {border-radius:18px; padding:24px;}
 .segment-tag {display:inline-block; padding:5px 10px; border-radius:8px; font-size:.85rem; font-weight:600; border:1px solid currentColor; margin-bottom:8px;}
 .result-heading {font-size:1.5rem; font-weight:600; letter-spacing:-.025em; margin:5px 0 12px;}
-@media(max-width:768px) {.block-container{padding:1.1rem;} h1{font-size:1.8rem !important;} [data-testid="stForm"]{padding:16px;}}
+@media(max-width:768px) {.block-container{padding:1.1rem;}  [data-testid="stForm"]{padding:16px;}}
+
+[data-baseweb="tag"]{background-color:rgba(39,135,124,.14)!important;color:inherit!important;border:1px solid rgba(39,135,124,.28)!important;}
+[data-baseweb="tab"][aria-selected="true"]{color:#27877c;} [data-baseweb="tab-highlight"]{background-color:#27877c;}
+[data-testid="stDecoration"]{background:#27877c;}
+.retail-banner{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 32px;border-radius:20px;background:linear-gradient(115deg,#142d38,#235957);color:#f6faf9;margin-bottom:24px;border:1px solid rgba(140,190,185,.24);}
+.retail-brand{font-size:.82rem;letter-spacing:.15em;font-weight:650;color:#add9ce;margin-bottom:9px;}
+.retail-title{font-size:2.1rem;font-weight:650;letter-spacing:-.04em;line-height:1.2;margin:0 0 8px;color:#f6faf9;}
+.retail-subtitle{font-size:.98rem;color:#d1e3df;line-height:1.5;}
+.retail-scope{text-align:right;font-size:.92rem;max-width:35%;line-height:1.6;}
+.retail-scope-label{color:#add9ce;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.offer-box{padding:16px 18px;border:1px solid rgba(128,128,128,.20);border-left:4px solid;border-radius:12px;background:rgba(128,128,128,.045);margin:14px 0 4px;}
+.offer-title{font-size:.9rem;font-weight:700;margin-bottom:8px;}
+.offer-box p{font-size:.98rem;line-height:1.65;margin:0;}
+[data-baseweb="tab-highlight"]{background-color:#27877c;}
+[data-testid="stFormSubmitButton"] button{background:#27877c;border-color:#27877c;color:white;}
+[data-testid="stFormSubmitButton"] button:hover{background:#226e65;border-color:#226e65;color:white;}
+@media(max-width:768px){.retail-banner{padding:22px;flex-direction:column;align-items:flex-start;gap:14px;}.retail-title{font-size:1.75rem;}.retail-scope{text-align:left;max-width:100%;}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -32,8 +49,13 @@ colores = {perfiles[c]["nombre"]: ["#B17B49", "#27877C", "#5C7EB7", "#A06C9E"][i
 centroides = pd.DataFrame(meta["centroides"])
 centroides["Segmento"] = centroides.Cluster.map(lambda c: perfiles[str(c)]["nombre"])
 
-st.title("Segmentación de clientes")
-st.caption("AndesRetail · Cartera completa · K-means")
+st.markdown("""
+<div class="retail-banner">
+  <div><div class="retail-brand">ANDESRETAIL</div><h1 class="retail-title">Segmentación de clientes</h1>
+  <div class="retail-subtitle">Exploración de grupos y asignación de clientes.</div></div>
+  <div class="retail-scope"><div class="retail-scope-label">Modelo</div><strong>K-means</strong><br>Cartera completa</div>
+</div>
+""", unsafe_allow_html=True)
 indicadores = st.columns(3)
 indicadores[0].metric("Clientes", f"{len(datos):,}")
 indicadores[1].metric("Segmentos", meta["k"])
@@ -106,8 +128,7 @@ with perfiles_tab:
                 c3, c4 = st.columns(2)
                 c3.metric("Recencia media", f"{promedios.Recencia_Dias:.1f} días")
                 c4.metric("Satisfacción", f"{promedios.Puntaje_Satisfaccion:.2f} / 5")
-                st.markdown("**Propuesta comercial**")
-                st.write(perfil["oferta"])
+                st.markdown(f'<div class="offer-box" style="border-left-color:{color}"><div class="offer-title">Propuesta comercial</div><p>{escape(perfil["oferta"])}</p></div>', unsafe_allow_html=True)
                 with st.expander("Ver perfil completo"):
                     st.write(perfil["descripcion"])
 
@@ -186,8 +207,7 @@ with nuevo:
             st.caption("Resultado de la última consulta")
             st.markdown(f'<div class="result-heading" style="color:{color}">{escape(perfil["nombre"])}</div>', unsafe_allow_html=True)
             st.write(perfil["resumen"])
-            st.markdown("**Propuesta comercial**")
-            st.write(perfil["oferta"])
+            st.markdown(f'<div class="offer-box" style="border-left-color:{color}"><div class="offer-title">Propuesta comercial</div><p>{escape(perfil["oferta"])}</p></div>', unsafe_allow_html=True)
             if resultado["imputados"]:
                 st.caption("Los valores desconocidos se completaron con los imputadores guardados.")
             with st.expander("Datos de esta consulta"):
